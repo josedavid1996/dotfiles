@@ -28,3 +28,6 @@ opt.guicursor = "n-v-c:block,i-ci-ve:ver25-blinkon500-blinkoff500,r-cr:hor20"
 
 -- Diff sin ignorar espacios (ignoreTrimWhitespace: false)
 opt.diffopt:append({ "algorithm:histogram", "linematch:60" })
+
+-- Cuánto hay que detener el cursor para que salga la ventana de errores (LazyVim usa 200)
+opt.updatetime = 400

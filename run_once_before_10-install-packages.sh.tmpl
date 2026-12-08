@@ -12,9 +12,21 @@ if ! has brew; then
   /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
   eval "$(/opt/homebrew/bin/brew shellenv 2>/dev/null || /usr/local/bin/brew shellenv)"
 fi
+# Solo se instala lo que falta: si algo ya existe (aunque no venga de brew) se omite
 log "Paquetes de Homebrew"
-brew install neovim herdr ripgrep fd lazygit node git gh
-brew install --cask ghostty karabiner-elements font-hack-nerd-font
+for pair in nvim:neovim herdr:herdr rg:ripgrep fd:fd lazygit:lazygit node:node git:git gh:gh; do
+  has "${pair%%:*}" || brew install "${pair#*:}"
+done
+cask() { # cask <nombre> <ruta que indica que ya está instalado>
+  if brew list --cask "$1" >/dev/null 2>&1 || ls $2 >/dev/null 2>&1; then
+    log "$1 ya instalado, se omite"
+  else
+    brew install --cask "$1"
+  fi
+}
+cask ghostty "/Applications/Ghostty.app"
+cask karabiner-elements "/Applications/Karabiner-Elements.app"
+cask font-hack-nerd-font "$HOME/Library/Fonts/HackNerdFont*"
 log "Abre Karabiner-Elements una vez y concede los permisos que pide (ver README)"
 {{- else -}}
 # ---------------- Linux (Ubuntu/Debian) ----------------
@@ -80,5 +92,12 @@ if ! fc-list | grep -qi "Hack Nerd Font"; then
   fc-cache -f "$d"
 fi
 {{- end }}
+
+# Formateador de errores de TypeScript para nvim (pretty-ts-errors.nvim)
+[ -s "$HOME/.nvm/nvm.sh" ] && . "$HOME/.nvm/nvm.sh" >/dev/null 2>&1 || true
+if has npm && ! has pretty-ts-errors-markdown; then
+  log "pretty-ts-errors-markdown (npm)"
+  npm install -g pretty-ts-errors-markdown
+fi
 
 log "Listo"

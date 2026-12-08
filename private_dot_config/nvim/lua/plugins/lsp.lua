@@ -10,10 +10,17 @@ return {
         html = {},
         cssls = {},
         cssmodules_ls = {},
+        -- GraphQL: errores y autocompletado necesitan un .graphqlrc en el proyecto que apunte al schema
+        graphql = {},
         emmet_language_server = {
           filetypes = { "html", "css", "scss", "javascript", "javascriptreact", "typescriptreact", "vue", "liquid" },
         },
       },
     },
+  },
+  -- Resaltado de .graphql y de las queries gql`...` dentro de TS/JS
+  {
+    "nvim-treesitter/nvim-treesitter",
+    opts = { ensure_installed = { "graphql" } },
   },
 }
