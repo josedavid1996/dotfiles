@@ -27,9 +27,17 @@ Ghostty  →  herdr (prefijo Ctrl+Espacio)  →  nvim / Claude Code / shell
 | `prefijo h j k l` | mover foco entre paneles |
 | `prefijo z` | zoom del panel |
 | `prefijo x` | cerrar panel |
+| `prefijo Shift+h/j/k/l` | intercambiar paneles |
+| `prefijo Tab` / `prefijo Shift+Tab` | panel siguiente / anterior |
+| `prefijo Shift+P` | renombrar panel |
+| `prefijo [` | modo copia (`v`/Espacio selecciona, `y`/Enter copia, `q`/Esc sale) |
 | `prefijo r` | modo redimensionar |
 | `prefijo w` | selector de workspaces |
-| `prefijo Shift+N` | workspace nuevo |
+| `prefijo Shift+N` / `Shift+W` / `Shift+D` | workspace nuevo / renombrar / cerrar |
+| `prefijo g` | selector "Go to" (agentes y terminales) |
+| `prefijo Shift+G` | worktree de git nuevo |
+| `prefijo o` | ir al panel de la última notificación |
+| `prefijo Shift+T` / `prefijo Shift+X` | renombrar / cerrar pestaña |
 | `prefijo b` | mostrar/ocultar barra lateral |
 | `prefijo e` | editar scrollback |
 | `prefijo s` | ajustes |
@@ -51,7 +59,15 @@ Ghostty  →  herdr (prefijo Ctrl+Espacio)  →  nvim / Claude Code / shell
 | `Ctrl+.` | code action |
 | `Alt+Shift+F` | formatear |
 | `Alt+J` / `Alt+K` | mover línea |
-| `<leader>a…` | Claude Code dentro de nvim |
+| `gd` / `gr` / `K` | definición / referencias / documentación |
+| `]d` / `[d` | diagnóstico siguiente / anterior |
+| `Shift+H` / `Shift+L` / `<leader>bd` | buffer anterior / siguiente / cerrar |
+| `Ctrl+H/J/K/L` | moverse entre splits |
+| `<leader>gg` | lazygit |
+| `<leader>ac` / `<leader>af` | Claude: abrir-cerrar / enfocar |
+| `<leader>ar` / `<leader>aC` | Claude: reanudar / continuar |
+| `<leader>ab` / `<leader>as` | Claude: añadir buffer / enviar selección o archivo |
+| `<leader>aa` / `<leader>ad` | Claude: aceptar / rechazar diff |
 
 Nota: `Ctrl+Espacio` (abrir autocompletado a mano) lo usa herdr; el autocompletado aparece solo igualmente.
 
