@@ -1,0 +1,13 @@
+# Documentación del repo: no se copia al $HOME
+README.md
+KEYMAP.md
+install.sh
+
+# Karabiner solo existe en macOS
+{{ if ne .chezmoi.os "darwin" }}
+.config/karabiner
+{{ end }}
+
+# De ~/.claude solo gestionamos los atajos
+.claude/*
+!.claude/keybindings.json

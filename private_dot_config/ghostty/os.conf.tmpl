@@ -1,0 +1,7 @@
+# Generado por chezmoi para {{ .chezmoi.os }}. Edita el .tmpl en el repo, no este archivo.
+{{- if eq .chezmoi.os "darwin" }}
+# Option funciona como Alt (Alt+j/k de nvim, atajos alt+ de herdr)
+macos-option-as-alt = true
+{{- else }}
+# Linux: sin ajustes específicos por ahora
+{{- end }}

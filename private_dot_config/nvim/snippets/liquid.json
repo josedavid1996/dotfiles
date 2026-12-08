@@ -1,0 +1,122 @@
+{
+  "Section schema": {
+    "prefix": "schema",
+    "description": "Esqueleto de {% schema %} para una section",
+    "body": [
+      "{% schema %}",
+      "{",
+      "  \"name\": \"${1:Section name}\",",
+      "  \"tag\": \"section\",",
+      "  \"class\": \"${2:section}\",",
+      "  \"settings\": [",
+      "    $0",
+      "  ],",
+      "  \"blocks\": [],",
+      "  \"presets\": [",
+      "    {",
+      "      \"name\": \"${1:Section name}\"",
+      "    }",
+      "  ]",
+      "}",
+      "{% endschema %}"
+    ]
+  },
+  "Schema block": {
+    "prefix": "sblock",
+    "description": "Block dentro de \"blocks\"",
+    "body": [
+      "{",
+      "  \"type\": \"${1:item}\",",
+      "  \"name\": \"${2:Item}\",",
+      "  \"settings\": [",
+      "    $0",
+      "  ]",
+      "}"
+    ]
+  },
+  "Setting text": {
+    "prefix": "stext",
+    "body": ["{", "  \"type\": \"text\",", "  \"id\": \"${1:heading}\",", "  \"label\": \"${2:Heading}\",", "  \"default\": \"${3}\"", "}"]
+  },
+  "Setting richtext": {
+    "prefix": "srichtext",
+    "body": ["{", "  \"type\": \"richtext\",", "  \"id\": \"${1:text}\",", "  \"label\": \"${2:Text}\",", "  \"default\": \"<p>${3}</p>\"", "}"]
+  },
+  "Setting image_picker": {
+    "prefix": "simage",
+    "body": ["{", "  \"type\": \"image_picker\",", "  \"id\": \"${1:image}\",", "  \"label\": \"${2:Image}\"", "}"]
+  },
+  "Setting url": {
+    "prefix": "surl",
+    "body": ["{", "  \"type\": \"url\",", "  \"id\": \"${1:link}\",", "  \"label\": \"${2:Link}\"", "}"]
+  },
+  "Setting checkbox": {
+    "prefix": "scheckbox",
+    "body": ["{", "  \"type\": \"checkbox\",", "  \"id\": \"${1:show}\",", "  \"label\": \"${2:Show}\",", "  \"default\": ${3:true}", "}"]
+  },
+  "Setting color": {
+    "prefix": "scolor",
+    "body": ["{", "  \"type\": \"color\",", "  \"id\": \"${1:color}\",", "  \"label\": \"${2:Color}\",", "  \"default\": \"${3:#000000}\"", "}"]
+  },
+  "Setting range": {
+    "prefix": "srange",
+    "body": [
+      "{",
+      "  \"type\": \"range\",",
+      "  \"id\": \"${1:padding}\",",
+      "  \"label\": \"${2:Padding}\",",
+      "  \"min\": ${3:0},",
+      "  \"max\": ${4:100},",
+      "  \"step\": ${5:4},",
+      "  \"unit\": \"${6:px}\",",
+      "  \"default\": ${7:40}",
+      "}"
+    ]
+  },
+  "Setting select": {
+    "prefix": "sselect",
+    "body": [
+      "{",
+      "  \"type\": \"select\",",
+      "  \"id\": \"${1:layout}\",",
+      "  \"label\": \"${2:Layout}\",",
+      "  \"options\": [",
+      "    { \"value\": \"${3:left}\", \"label\": \"${4:Left}\" },",
+      "    { \"value\": \"${5:right}\", \"label\": \"${6:Right}\" }",
+      "  ],",
+      "  \"default\": \"${3:left}\"",
+      "}"
+    ]
+  },
+  "Setting product": {
+    "prefix": "sproduct",
+    "body": ["{", "  \"type\": \"product\",", "  \"id\": \"${1:product}\",", "  \"label\": \"${2:Product}\"", "}"]
+  },
+  "Setting header": {
+    "prefix": "sheader",
+    "body": ["{", "  \"type\": \"header\",", "  \"content\": \"${1:Layout}\"", "}"]
+  },
+  "Blocks loop": {
+    "prefix": "forblocks",
+    "description": "Recorre section.blocks con shopify_attributes",
+    "body": [
+      "{%- for block in section.blocks -%}",
+      "  <div {{ block.shopify_attributes }}>",
+      "    $0",
+      "  </div>",
+      "{%- endfor -%}"
+    ]
+  },
+  "Section padding style": {
+    "prefix": "sectionstyle",
+    "description": "Padding de la section con settings de range",
+    "body": [
+      "{%- style -%}",
+      "  #shopify-section-{{ section.id }} {",
+      "    padding-top: {{ section.settings.${1:padding_top} }}px;",
+      "    padding-bottom: {{ section.settings.${2:padding_bottom} }}px;",
+      "  }",
+      "{%- endstyle -%}"
+    ]
+  }
+}

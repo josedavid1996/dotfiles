@@ -1,0 +1,10 @@
+onboarding = false
+
+[theme]
+name = "one-dark"
+auto_switch = false
+
+[keys]
+# ctrl+space: no choca con nvim (<C-b> explorador), Claude Code (ctrl+b, ctrl+g, ctrl+s)
+# ni con la shell (ctrl+a). Ver KEYMAP.md
+prefix = "ctrl+space"

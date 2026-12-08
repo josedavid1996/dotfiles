@@ -1,0 +1,27 @@
+# Ghostty: config común Linux + macOS (gestionada con chezmoi, ver KEYMAP.md)
+font-family = "Hack Nerd Font Mono"
+font-size = 14
+
+cursor-style = bar
+cursor-style-blink = true
+mouse-hide-while-typing = true
+window-padding-x = 12
+window-padding-y = 12
+
+theme = Carbonfox
+
+# --- Atajos (idénticos en ambos sistemas) ---
+# En Mac, Karabiner deja la tecla Ctrl física como Ctrl dentro de Ghostty,
+# así que todo lo de aquí cae en las mismas teclas físicas que en Linux.
+
+# Ctrl+C copia si hay selección; si no, manda SIGINT como siempre
+keybind = performable:ctrl+c=copy_to_clipboard
+keybind = ctrl+shift+c=copy_to_clipboard
+keybind = ctrl+shift+v=paste_from_clipboard
+# ctrl+v se deja pasar a las apps (Claude Code lo usa para pegar imágenes)
+
+# Shift+Enter = Ctrl+J (salto de línea en Claude Code, también dentro de herdr)
+keybind = shift+enter=text:\n
+
+# Ajustes propios de cada sistema (generado por chezmoi)
+config-file = ?os.conf
