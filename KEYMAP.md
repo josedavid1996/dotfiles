@@ -69,6 +69,20 @@ Ghostty  →  herdr (prefijo Ctrl+Espacio)  →  nvim / Claude Code / shell
 | `<leader>ab` / `<leader>as` | Claude: añadir buffer / enviar selección o archivo |
 | `<leader>aa` / `<leader>ad` | Claude: aceptar / rechazar diff |
 
+### Errores (estilo VS Code)
+
+| Atajo / acción | Qué hace |
+|---|---|
+| Detener el cursor ~0,4 s en una línea con error | ventana con el mensaje completo y su código (`ts(2345)`); si todos son de TypeScript, formateados con pretty-ts-errors |
+| Pasar el mouse sobre el error | la misma ventana, junto al mouse |
+| `<leader>cd` | errores de la línea (ventana en la que se puede entrar) |
+| `<leader>ce` | todos los errores de TypeScript del archivo, legibles |
+| `<leader>xx` / `<leader>xX` | panel de errores del proyecto / del archivo |
+| `]d` / `[d` | error siguiente / anterior |
+| `<leader>ca` o `Ctrl+.` | arreglo rápido |
+
+Lenguajes: TS/JS/React (Zod), HTML, CSS, Tailwind, Vue, Liquid, Prisma, Astro, GraphQL (este último necesita un `.graphqlrc` en el proyecto).
+
 Nota: `Ctrl+Espacio` (abrir autocompletado a mano) lo usa herdr; el autocompletado aparece solo igualmente.
 
 ## Claude Code

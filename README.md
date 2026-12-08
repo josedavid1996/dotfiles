@@ -21,6 +21,13 @@ Eso clona este repo, instala las herramientas (`run_once_before_10-install-packa
 | Subir | `chezmoi cd && git add -A && git commit -m "..." && git push` |
 | Bajar cambios en otra máquina | `chezmoi update` |
 
+### Script de instalación
+
+`run_once_before_10-install-packages.sh.tmpl` **no** se ejecuta en cada update: chezmoi guarda una huella de su contenido y solo lo vuelve a ejecutar si el script cambia o si nunca terminó bien. Es idempotente (lo que ya está instalado, aunque no venga de brew, se omite).
+
+- Aplicar sin ejecutarlo: `chezmoi apply --exclude=scripts`
+- Forzar que se vuelva a ejecutar: `chezmoi state delete-bucket --bucket=scriptState`
+
 ## Qué se gestiona
 
 | Archivo | Notas |
