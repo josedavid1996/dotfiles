@@ -64,6 +64,8 @@ Ghostty  →  herdr (prefijo Ctrl+Espacio)  →  nvim / Claude Code / shell
 | `Shift+H` / `Shift+L` / `<leader>bd` | buffer anterior / siguiente / cerrar |
 | `Ctrl+H/J/K/L` | moverse entre splits |
 | `<leader>gg` | lazygit |
+| `\|` (en lazygit) | Cambia el diff: delta a dos columnas ↔ una columna |
+| `+` (en lazygit) | Agranda el panel del diff a pantalla completa |
 | `<leader>ac` / `<leader>af` | Claude: abrir-cerrar / enfocar |
 | `<leader>ar` / `<leader>aC` | Claude: reanudar / continuar |
 | `<leader>ab` / `<leader>as` | Claude: añadir buffer / enviar selección o archivo |

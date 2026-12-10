@@ -14,7 +14,7 @@ if ! has brew; then
 fi
 # Solo se instala lo que falta: si algo ya existe (aunque no venga de brew) se omite
 log "Paquetes de Homebrew"
-for pair in nvim:neovim herdr:herdr rg:ripgrep fd:fd lazygit:lazygit node:node git:git gh:gh; do
+for pair in nvim:neovim herdr:herdr rg:ripgrep fd:fd lazygit:lazygit delta:git-delta node:node git:git gh:gh; do
   has "${pair%%:*}" || brew install "${pair#*:}"
 done
 cask() { # cask <nombre> <ruta que indica que ya está instalado>
@@ -68,6 +68,14 @@ if ! has lazygit; then
   v="$(curl -fsSLI -o /dev/null -w '%{url_effective}' https://github.com/jesseduffield/lazygit/releases/latest | sed 's#.*/tag/v##')"
   curl -fsSL "https://github.com/jesseduffield/lazygit/releases/download/v${v}/lazygit_${v}_Linux_${arch/aarch64/arm64}.tar.gz" \
     | tar -xz -C "$HOME/.local/bin" lazygit
+fi
+
+if ! has delta; then
+  log "delta (diffs a dos columnas en lazygit)"
+  v="$(curl -fsSLI -o /dev/null -w '%{url_effective}' https://github.com/dandavison/delta/releases/latest | sed 's#.*/tag/##')"
+  tmp="$(mktemp -d)"
+  curl -fsSL "https://github.com/dandavison/delta/releases/download/${v}/delta-${v}-${arch}-unknown-linux-gnu.tar.gz" | tar -xz -C "$tmp"
+  cp "$tmp/delta-${v}-${arch}-unknown-linux-gnu/delta" "$HOME/.local/bin/delta" && rm -rf "$tmp"
 fi
 
 if ! has gh; then

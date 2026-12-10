@@ -1,0 +1,8 @@
+# Diffs con delta. Cambia entre ellos con la tecla | (pipe) dentro de lazygit.
+# Tip: + agranda el panel del diff a pantalla completa.
+git:
+  diffRenderers:
+    - name: delta side-by-side
+      command: delta --{{colorScheme}} --paging=never --side-by-side --line-numbers --width={{width}}
+    - name: delta
+      command: delta --{{colorScheme}} --paging=never --line-numbers --width={{width}}
