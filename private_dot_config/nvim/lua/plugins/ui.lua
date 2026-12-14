@@ -14,4 +14,17 @@ return {
       completion = { ghost_text = { enabled = false } },
     },
   },
+  -- Explorador (Ctrl+B) más angosto: 30 columnas en vez de 40
+  {
+    "folke/snacks.nvim",
+    opts = {
+      picker = {
+        sources = {
+          explorer = {
+            layout = { layout = { width = 30, min_width = 30 } },
+          },
+        },
+      },
+    },
+  },
 }
